@@ -46,9 +46,10 @@ export const useCartStore = create<CartStore>()(
               .filter((item) => item.quantity > 0),
           };
         }),
-      clearCart: () => {
-        return { items: [] };
-      },
+      clearCart: () =>
+        set(() => {
+          return { items: [] };
+        }),
     }),
     { name: "cart" },
   ),
